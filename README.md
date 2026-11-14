@@ -1,6 +1,6 @@
 # Tek Zanith — Editorial Portfolio
 
-Senior QA Automation Engineer | AI & Test Architecture Lead
+QA Automation Engineer | AI & Test Architecture Lead
 
 An editorial, Neubrutalist portfolio website inspired by Swiss typography and minimal framed app architecture.
 
