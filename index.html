@@ -54,17 +54,22 @@
     /* Slashed zeros for all monospace / numeric readouts */
     .dossier-id, .dossier-nav a, .sec-tag, .hero-sub, .metric-val, .metric-lbl,
     .spec-meta, .tag, .role-dates, .role-org, .role-toggle, .skill-cat,
-    .brut-btn, .form-msg, .dossier-foot {
+    .brut-btn, .form-msg, .dossier-foot, .copy-btn, .exp-toggle-all,
+    .filter-btn, .index-toggle, .mobile-drawer a, .svg-cap {
       font-variant-numeric: slashed-zero tabular-nums;
       font-feature-settings: "zero" 1;
     }
 
     a { color: inherit; }
     button, a { cursor: pointer; }
+    button, .brut-btn, .cta-pdf, .filter-btn, .copy-btn, .exp-toggle-all, .index-toggle {
+      white-space: nowrap;
+    }
     :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      .js-anim .grid-row { opacity: 1 !important; transform: none !important; }
     }
 
     /* Top Dossier Header */
@@ -123,11 +128,113 @@
       background: var(--signal);
       color: var(--signal-ink);
       border: 1px solid var(--rule);
-      box-shadow: 3px 3px 0 var(--ink);
+      box-shadow: 3px 3px 0 var(--shadow-signal);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .dossier-nav a.cta-pdf:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--ink);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--shadow-signal);
+    }
+    .dossier-nav a.cta-pdf:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-signal);
+    }
+
+    .dossier-mobile-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .index-toggle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 10px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      z-index: 49;
+      background: var(--paper);
+      border-bottom: 2px solid var(--rule);
+      box-shadow: 0 6px 0 var(--shadow-signal);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .mobile-drawer a:last-child { border-bottom: none; }
+    .mobile-drawer a:hover, .mobile-drawer a:active { background: var(--paper-alt); }
+
+    @media (max-width: 768px) {
+      .dossier-bar {
+        height: 52px;
+        min-height: 52px;
+        flex-wrap: nowrap;
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .dossier-id {
+        font-size: 11px;
+        gap: 8px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .dossier-id span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .dossier-stamp { padding: 2px 6px; font-size: 10px; }
+      .dossier-nav { display: none; }
+      .dossier-mobile-actions { display: flex; }
+      .dossier-mobile-actions .cta-pdf {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 6px 9px;
+        min-height: 36px;
+        background: var(--signal);
+        color: var(--signal-ink);
+        border: 1px solid var(--rule);
+        box-shadow: 2px 2px 0 var(--shadow-signal);
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+      }
+      .dossier-mobile-actions .cta-pdf:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--shadow-signal);
+      }
     }
 
     /* Main Swiss Grid */
@@ -155,7 +262,20 @@
       .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
       .cell-border-r { border-right: none !important; border-bottom: 1px solid var(--rule); }
       .sheet { border-left: none; border-right: none; }
-      .dossier-bar { padding: 10px 16px; }
+    }
+
+    @media (max-width: 768px) {
+      .cell { padding: 18px 16px; }
+      .spec-card { padding: 18px 16px; gap: 10px; }
+      .metric-cell { padding: 14px 16px; }
+      .metric-val { font-size: 2.35rem; }
+      .hero-row { min-height: auto; }
+      h1.hero-display { font-size: clamp(2.5rem, 11vw, 3.4rem); margin-bottom: 10px; }
+      .hero-lead { font-size: 15px; margin-bottom: 12px; }
+      .pull-quote { font-size: 1.2rem; }
+      .skill-row { padding: 12px 16px; }
+      .role-panel { padding: 0 16px 16px 16px; }
+      .dossier-foot { padding: 14px 16px; }
     }
 
     .cell { padding: 28px 24px; }
@@ -310,12 +430,16 @@
       gap: 16px;
       text-align: left;
       color: var(--ink);
-      transition: background-color 0.15s;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
-    .role-btn:hover { background: var(--paper-alt); }
-    @media (max-width: 700px) {
-      .role-btn { grid-template-columns: 1fr auto; width: 100%; margin-inline: 0; padding: 18px 24px; }
+    .role-btn:hover {
+      background: var(--paper-alt);
+      box-shadow: inset 4px 0 0 var(--signal), 4px 0 0 var(--ink);
+    }
+    @media (max-width: 768px) {
+      .role-btn { grid-template-columns: 1fr auto; width: 100%; margin-inline: 0; padding: 14px 16px; gap: 10px; }
       .role-dates { grid-column: 1 / -1; }
+      .role-btn:hover { box-shadow: inset 3px 0 0 var(--signal); }
     }
     .role-dates {
       font-family: var(--font-mono);
@@ -344,13 +468,18 @@
       justify-content: center;
       background: var(--paper);
     }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .role-panel {
       display: none;
       padding: 0 24px 22px 24px;
-      opacity: 0;
-      transition: opacity 0.18s ease;
     }
-    .role-item.open .role-panel { display: block; opacity: 1; }
+    .role-item.open .role-panel {
+      display: block;
+      animation: panelFade 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
     .role-summary {
       font-size: 14.5px;
       color: var(--ink-muted);
@@ -399,11 +528,157 @@
       letter-spacing: 0.08em;
       white-space: nowrap;
       box-shadow: 4px 4px 0 var(--shadow-signal);
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .brut-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 var(--signal);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--shadow-signal);
+    }
+    .brut-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-signal);
+    }
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+    .brut-btn:hover .btn-arrow--right { transform: translateX(3px); }
+    .brut-btn:hover .btn-arrow--diag,
+    .cta-pdf:hover .btn-arrow--diag { transform: translate(2px, -2px); }
+
+    /* Copy, Expand-All & Filter Controls */
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-btn, .exp-toggle-all, .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 3px 8px;
+      transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+    }
+    .copy-btn:hover, .exp-toggle-all:hover, .filter-btn:hover {
+      background: var(--paper-alt);
+    }
+    .copy-btn.copied {
+      background: var(--signal);
+      color: var(--signal-ink);
+      border-color: var(--signal);
+    }
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sec-head-row .sec-tag { margin-bottom: 0; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .skill-row.is-hidden { display: none; }
+
+    /* Swiss Inline SVG Schematics */
+    .svg-schematic-wrap {
+      border: 1px solid var(--rule);
+      background: var(--paper-alt);
+      padding: 12px;
+      margin-top: 4px;
+    }
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-wire {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.5;
+      transition: stroke 0.15s ease;
+    }
+    .svg-wire.is-active {
+      stroke: var(--signal);
+    }
+    .svg-node { cursor: pointer; outline: none; }
+    .svg-node-box {
+      fill: var(--paper-alt);
+      stroke: var(--ink);
+      stroke-width: 1.5;
+      transition: stroke 0.15s ease;
+    }
+    .svg-node.is-active .svg-node-box,
+    .svg-node:hover .svg-node-box,
+    .svg-node:focus-visible .svg-node-box {
+      stroke: var(--signal);
+    }
+    .svg-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--ink);
+      text-anchor: middle;
+    }
+    .svg-sub {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      fill: var(--ink-muted);
+      text-anchor: middle;
+    }
+    .svg-cap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--rule-soft);
+      min-height: 24px;
+    }
+
+    /* GPU-composited Staggered Entrance */
+    .js-anim .grid-row {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-anim .grid-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Monograph Stylesheet */
+    @media print {
+      @page { margin: 12mm; size: A4 portrait; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+      .dossier-bar, .mobile-drawer, .filter-bar, .exp-toggle-all, .copy-btn,
+      #contact, .api-pill { display: none !important; }
+      .sheet { max-width: 100%; border: 1.5px solid #000; }
+      .grid-row { opacity: 1 !important; transform: none !important; border-bottom: 1.5px solid #000; }
+      .hero-row { min-height: auto; }
+      .cell, .spec-card, .metric-cell { background: #fff !important; padding: 12px 14px; }
+      .role-panel { display: block !important; opacity: 1 !important; animation: none !important; padding: 0 14px 10px 14px; }
+      .role-toggle { display: none; }
+      .spec-card, .role-item, .skill-row { page-break-inside: avoid; break-inside: avoid; }
+      .dossier-foot { background: #fff !important; border-top: 1px solid #000; }
     }
     .form-msg {
       margin-top: 10px;
@@ -452,9 +727,19 @@
       <a href="#experience">02 Experience</a>
       <a href="#skills">03 Stack</a>
       <a href="#contact">04 Contact</a>
-      <a href="/TekZanith_CV_Updated.pdf" target="_blank" rel="noopener" class="cta-pdf">CV PDF ↗</a>
+      <a href="/TekZanith_CV_Updated.pdf" target="_blank" rel="noopener" class="cta-pdf">CV PDF <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span></a>
     </nav>
+    <div class="dossier-mobile-actions">
+      <a href="/TekZanith_CV_Updated.pdf" target="_blank" rel="noopener" class="cta-pdf">CV PDF <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span></a>
+      <button type="button" id="index-toggle" class="index-toggle" aria-expanded="false" aria-controls="mobile-drawer">INDEX ≡</button>
+    </div>
   </header>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+    <a href="#architecture"><span>01 // Architecture</span><span aria-hidden="true">→</span></a>
+    <a href="#experience"><span>02 // Experience</span><span aria-hidden="true">→</span></a>
+    <a href="#skills"><span>03 // Stack</span><span aria-hidden="true">→</span></a>
+    <a href="#contact"><span>04 // Contact</span><span aria-hidden="true">→</span></a>
+  </nav>
 
   <main id="top" class="sheet">
     <!-- Hero Row -->
@@ -471,8 +756,14 @@
       <div class="col-4 cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--paper-alt);">
         <div>
           <div class="sec-tag">DIRECT CHANNELS</div>
-          <p class="spec-meta" style="margin-bottom:8px;">EMAIL: <a href="mailto:Tekzanith@gmail.com">Tekzanith@gmail.com</a></p>
-          <p class="spec-meta" style="margin-bottom:8px;">PHONE: <a href="tel:+85585930693">+855 85930693</a></p>
+          <div class="channel-row">
+            <p class="spec-meta">EMAIL: <a href="mailto:Tekzanith@gmail.com">Tekzanith@gmail.com</a></p>
+            <button type="button" class="copy-btn" data-copy="Tekzanith@gmail.com" aria-label="Copy email address">[COPY]</button>
+          </div>
+          <div class="channel-row">
+            <p class="spec-meta">PHONE: <a href="tel:+85585930693">+855 85930693</a></p>
+            <button type="button" class="copy-btn" data-copy="+855 85930693" aria-label="Copy phone number">[COPY]</button>
+          </div>
           <p class="spec-meta">GITHUB: <a href="https://github.com/Tekzanith1" target="_blank" rel="noopener">github.com/Tekzanith1</a></p>
         </div>
         <div>
@@ -516,6 +807,31 @@
           <li>Routed complex UI flows to Claude Opus, standard screens to Sonnet, and backend concurrency checks to Codex Sol.</li>
           <li>Automated 52 live-data Playwright user flows (100% pass) with 98 visual checks, cutting full regression time by 65%.</li>
         </ul>
+        <div class="svg-schematic-wrap" data-schematic="01a">
+          <svg class="svg-schematic" viewBox="0 0 420 124" role="img" aria-label="3-Agent Model Routing Schematic: Swarm Router to Opus, Sonnet, and Codex">
+            <rect x="130" y="6" width="160" height="28" rx="0" fill="var(--paper-alt)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="210" y="23" class="svg-label">SWARM ROUTER</text>
+            <path id="wire-opus" class="svg-wire" d="M210 34 V52 H66 V66"/>
+            <path id="wire-sonnet" class="svg-wire" d="M210 34 V66"/>
+            <path id="wire-codex" class="svg-wire" d="M210 34 V52 H354 V66"/>
+            <g class="svg-node" tabindex="0" data-group="01a" data-wire="wire-opus" data-spec="OPUS // Complex UI flows, multi-step Playwright state &amp; edge-case assertions.">
+              <rect class="svg-node-box" x="10" y="66" width="112" height="44" rx="0"/>
+              <text x="66" y="85" class="svg-label">OPUS</text>
+              <text x="66" y="100" class="svg-sub">COMPLEX UI</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01a" data-wire="wire-sonnet" data-spec="SONNET // 52 live-data Playwright flows &amp; 98 visual regression checks.">
+              <rect class="svg-node-box" x="154" y="66" width="112" height="44" rx="0"/>
+              <text x="210" y="85" class="svg-label">SONNET</text>
+              <text x="210" y="100" class="svg-sub">STANDARD / UI</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01a" data-wire="wire-codex" data-spec="CODEX // Supabase RLS isolation, webhook sync &lt;3s &amp; concurrency.">
+              <rect class="svg-node-box" x="298" y="66" width="112" height="44" rx="0"/>
+              <text x="354" y="85" class="svg-label">CODEX</text>
+              <text x="354" y="100" class="svg-sub">API / RLS</text>
+            </g>
+          </svg>
+          <div id="spec-cap-01a" class="svg-cap">HOVER NODE // Inspect model routing role</div>
+        </div>
         <div class="tag-row">
           <span class="tag">Playwright</span>
           <span class="tag">Supabase RLS</span>
@@ -532,6 +848,43 @@
           <li>Authored Maestro CLI YAML flows to catch layout clipping and broken views directly in React Native / Expo component code.</li>
           <li>Compressed mobile smoke execution from 4 hours to 18 minutes per release candidate with Base64 HTML audit reports.</li>
         </ul>
+        <div class="svg-schematic-wrap" data-schematic="01b">
+          <svg class="svg-schematic" viewBox="0 0 420 124" role="img" aria-label="5-Device Maestro Fleet Schematic">
+            <rect x="130" y="6" width="160" height="28" rx="0" fill="var(--paper-alt)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="210" y="23" class="svg-label">MAESTRO CLI</text>
+            <path id="wire-d1" class="svg-wire" d="M210 34 V50 H44 V66"/>
+            <path id="wire-d2" class="svg-wire" d="M210 34 V50 H127 V66"/>
+            <path id="wire-d3" class="svg-wire" d="M210 34 V66"/>
+            <path id="wire-d4" class="svg-wire" d="M210 34 V50 H293 V66"/>
+            <path id="wire-d5" class="svg-wire" d="M210 34 V50 H376 V66"/>
+            <g class="svg-node" tabindex="0" data-group="01b" data-wire="wire-d1" data-spec="PIXEL FOLD // Foldable inner/outer viewport &amp; responsive split checks.">
+              <rect class="svg-node-box" x="6" y="66" width="76" height="44" rx="0"/>
+              <text x="44" y="85" class="svg-label">FOLD</text>
+              <text x="44" y="100" class="svg-sub">ANDROID</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01b" data-wire="wire-d2" data-spec="PIXEL 10 PRO XL // Large Android API 36/37 high-DPI layout pass.">
+              <rect class="svg-node-box" x="89" y="66" width="76" height="44" rx="0"/>
+              <text x="127" y="85" class="svg-label">10 XL</text>
+              <text x="127" y="100" class="svg-sub">API 37</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01b" data-wire="wire-d3" data-spec="IPHONE SE // Compact iOS viewport clipping &amp; safe-area verification.">
+              <rect class="svg-node-box" x="172" y="66" width="76" height="44" rx="0"/>
+              <text x="210" y="85" class="svg-label">SE</text>
+              <text x="210" y="100" class="svg-sub">IOS</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01b" data-wire="wire-d4" data-spec="COMPACT ANDROID // Narrow-width overflow &amp; touch-target audit.">
+              <rect class="svg-node-box" x="255" y="66" width="76" height="44" rx="0"/>
+              <text x="293" y="85" class="svg-label">MINI</text>
+              <text x="293" y="100" class="svg-sub">ANDROID</text>
+            </g>
+            <g class="svg-node" tabindex="0" data-group="01b" data-wire="wire-d5" data-spec="IPHONE 17 PRO MAX // Flagship iOS physical device &amp; Dynamic Island checks.">
+              <rect class="svg-node-box" x="338" y="66" width="76" height="44" rx="0"/>
+              <text x="376" y="85" class="svg-label">17 PM</text>
+              <text x="376" y="100" class="svg-sub">IOS</text>
+            </g>
+          </svg>
+          <div id="spec-cap-01b" class="svg-cap">HOVER DEVICE // Inspect form-factor target</div>
+        </div>
         <div class="tag-row">
           <span class="tag">Maestro CLI</span>
           <span class="tag">React Native / Expo</span>
@@ -545,7 +898,10 @@
     <section id="experience" class="grid-row">
       <div class="col-12">
         <div class="cell cell-soft-b" style="padding-bottom:14px;">
-          <div class="sec-tag">02 // PROFESSIONAL EXPERIENCE (CLICK TO EXPAND)</div>
+          <div class="sec-head-row">
+            <div class="sec-tag">02 // PROFESSIONAL EXPERIENCE (CLICK TO EXPAND)</div>
+            <button type="button" id="exp-toggle-all" class="exp-toggle-all">EXPAND ALL</button>
+          </div>
         </div>
         <div class="role-list">
           <article class="role-item open">
@@ -647,24 +1003,32 @@
       <div class="col-12">
         <div class="cell cell-soft-b" style="padding-bottom:14px;">
           <div class="sec-tag">03 // SKILLS &amp; TECHNICAL STACK</div>
+          <div class="filter-bar" role="group" aria-label="Filter technical stack">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">ALL</button>
+            <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">AUTOMATION</button>
+            <button type="button" class="filter-btn" data-filter="ai-testing" aria-pressed="false">AI TESTING</button>
+            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">MOBILE</button>
+            <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">SECURITY</button>
+            <button type="button" class="filter-btn" data-filter="ci-cd" aria-pressed="false">CI/CD</button>
+          </div>
         </div>
-        <div class="skill-row">
+        <div class="skill-row" data-cat="automation">
           <div class="skill-cat">Test Automation</div>
           <div class="skill-items">Playwright, Maestro CLI, Selenium WebDriver (Python/C#), Bun Test Runner, Postman API Testing, Regression Suites, End-to-End Testing</div>
         </div>
-        <div class="skill-row">
+        <div class="skill-row" data-cat="ai-testing">
           <div class="skill-cat">AI-Assisted Testing</div>
           <div class="skill-items">Multi-Agent Test Workflows, Model Routing (Opus, Sonnet, Codex), Prompt Writing, Test Data Generation, AST Bug Tracing</div>
         </div>
-        <div class="skill-row">
+        <div class="skill-row" data-cat="mobile">
           <div class="skill-cat">Mobile &amp; Cross-Platform</div>
           <div class="skill-items">React Native &amp; Expo, Android (API 36/37) &amp; iOS Devices, Foldable Screens, Small &amp; Large Phone Layouts</div>
         </div>
-        <div class="skill-row">
+        <div class="skill-row" data-cat="security">
           <div class="skill-cat">Performance &amp; Security</div>
           <div class="skill-items">Supabase Row Level Security (RLS), PostgreSQL, Apache JMeter, Locust Load Testing, WebSockets, Webhooks, SSO Auth</div>
         </div>
-        <div class="skill-row">
+        <div class="skill-row" data-cat="ci-cd">
           <div class="skill-cat">CI/CD &amp; Reporting</div>
           <div class="skill-items">GitLab CI/CD, GitHub Actions, Jenkins, Standalone HTML Reports (Inline Base64), Two-Way Test Tracking (Google Sheets API, Trello), PR Quality Checks</div>
         </div>
@@ -682,7 +1046,7 @@
           <input id="c-email" class="brut-input" type="email" required placeholder="you@company.com">
           <label for="c-msg" class="spec-meta">Message</label>
           <textarea id="c-msg" class="brut-input" rows="3" required minlength="5" placeholder="Project or role details..."></textarea>
-          <button type="submit" id="c-btn" class="brut-btn">Dispatch Message →</button>
+          <button type="submit" id="c-btn" class="brut-btn">Dispatch Message <span class="btn-arrow btn-arrow--right" aria-hidden="true">→</span></button>
           <div id="c-status" class="form-msg" role="status"></div>
         </form>
       </div>
@@ -696,7 +1060,7 @@
           <a class="tag" href="/api/experience" target="_blank" rel="noopener">GET /api/experience</a>
           <a class="tag" href="/api/skills" target="_blank" rel="noopener">GET /api/skills</a>
         </div>
-        <a href="/TekZanith_CV_Updated.pdf" target="_blank" rel="noopener" class="brut-btn" style="display:inline-block;text-decoration:none;">Download CV PDF ↗</a>
+        <a href="/TekZanith_CV_Updated.pdf" target="_blank" rel="noopener" class="brut-btn" style="text-decoration:none;">Download CV PDF <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -707,15 +1071,178 @@
   </main>
 
   <script>
-    // Role Accordion
-    document.querySelectorAll('.role-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.role-item');
-        const isOpen = item.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(isOpen));
-        btn.querySelector('.role-toggle').textContent = isOpen ? '−' : '+';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Mobile Index Drawer
+    const indexToggle = document.getElementById('index-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      mobileDrawer.hidden = !open;
+      indexToggle.setAttribute('aria-expanded', String(open));
+      indexToggle.textContent = open ? 'CLOSE ×' : 'INDEX ≡';
+    }
+    if (indexToggle && mobileDrawer) {
+      indexToggle.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+          indexToggle.focus();
+        }
+      });
+    }
+
+    // Role Accordion & Expand All / Collapse All
+    const roleItems = Array.from(document.querySelectorAll('.role-item'));
+    const expToggleAll = document.getElementById('exp-toggle-all');
+    function syncExpAllLabel() {
+      if (!expToggleAll) return;
+      const allOpen = roleItems.every(item => item.classList.contains('open'));
+      expToggleAll.textContent = allOpen ? 'COLLAPSE ALL' : 'EXPAND ALL';
+    }
+    function setRoleOpen(item, open) {
+      item.classList.toggle('open', open);
+      const btn = item.querySelector('.role-btn');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('.role-toggle').textContent = open ? '−' : '+';
+    }
+    roleItems.forEach(item => {
+      item.querySelector('.role-btn').addEventListener('click', () => {
+        setRoleOpen(item, !item.classList.contains('open'));
+        syncExpAllLabel();
       });
     });
+    if (expToggleAll) {
+      expToggleAll.addEventListener('click', () => {
+        const shouldOpen = !roleItems.every(item => item.classList.contains('open'));
+        roleItems.forEach(item => setRoleOpen(item, shouldOpen));
+        syncExpAllLabel();
+      });
+      syncExpAllLabel();
+    }
+
+    // Copy Channel Buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(val);
+          }
+        } catch {}
+        btn.textContent = 'COPIED';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = '[COPY]';
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+
+    // Stack Filter Bar
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skillRows = document.querySelectorAll('.skill-row');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        skillRows.forEach(row => {
+          const match = cat === 'all' || row.getAttribute('data-cat') === cat;
+          row.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    // Interactive SVG Schematics (01A & 01B)
+    const defaultCaptions = {
+      '01a': 'HOVER NODE // Inspect model routing role',
+      '01b': 'HOVER DEVICE // Inspect form-factor target'
+    };
+    document.querySelectorAll('.svg-node').forEach(node => {
+      const group = node.getAttribute('data-group');
+      const wireId = node.getAttribute('data-wire');
+      const specText = node.getAttribute('data-spec');
+      const wrap = node.closest('.svg-schematic-wrap');
+      const cap = document.getElementById('spec-cap-' + group);
+
+      function activate() {
+        wrap.querySelectorAll('.svg-wire').forEach(w => w.classList.remove('is-active'));
+        wrap.querySelectorAll('.svg-node').forEach(n => n.classList.remove('is-active'));
+        const wire = document.getElementById(wireId);
+        if (wire) wire.classList.add('is-active');
+        node.classList.add('is-active');
+        if (cap) cap.textContent = specText;
+      }
+      function deactivate() {
+        const wire = document.getElementById(wireId);
+        if (wire) wire.classList.remove('is-active');
+        node.classList.remove('is-active');
+        if (cap) cap.textContent = defaultCaptions[group];
+      }
+
+      node.addEventListener('mouseenter', activate);
+      node.addEventListener('focus', activate);
+      node.addEventListener('mouseleave', deactivate);
+      node.addEventListener('blur', deactivate);
+    });
+
+    // Metric Count-Up
+    let metricsAnimated = false;
+    function animateMetric(el, rawText) {
+      const match = String(rawText).trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+      if (!match) { el.textContent = rawText; return; }
+      const target = parseFloat(match[1]);
+      const suffix = match[2] || '';
+      const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
+      if (prefersReducedMotion) {
+        el.textContent = target.toFixed(decimals) + suffix;
+        return;
+      }
+      const duration = 620;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toFixed(decimals) + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+    function runMetricsCountUp() {
+      if (metricsAnimated) return;
+      metricsAnimated = true;
+      ['m-exp', 'm-cut', 'm-smoke', 'm-ielts'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) animateMetric(el, el.textContent);
+      });
+    }
+
+    // Staggered 1-time IntersectionObserver Entrance
+    const gridRows = Array.from(document.querySelectorAll('.grid-row'));
+    const metricsRow = document.querySelector('[aria-label="Verified Engineering Metrics"]');
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+      const rowObserver = new IntersectionObserver((entries, obs) => {
+        let batch = 0;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const row = entry.target;
+          row.style.transitionDelay = (batch * 55) + 'ms';
+          row.classList.add('is-visible');
+          if (row === metricsRow) runMetricsCountUp();
+          batch++;
+          obs.unobserve(row);
+        });
+      }, { threshold: 0.08 });
+      gridRows.forEach(row => rowObserver.observe(row));
+    } else {
+      gridRows.forEach(row => row.classList.add('is-visible'));
+    }
 
     // Hydrate /api/stats
     fetch('/api/stats').then(r => r.ok ? r.json() : null).then(payload => {
@@ -764,7 +1291,7 @@
         status.textContent = 'ERROR: Network failure. Email Tekzanith@gmail.com directly.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Dispatch Message →';
+        btn.innerHTML = 'Dispatch Message <span class="btn-arrow btn-arrow--right" aria-hidden="true">→</span>';
       }
     });
   </script>
