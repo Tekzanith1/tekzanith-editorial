@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#F4F1EA">
   <title>Tek Zanith — QA Automation Engineer &amp; AI Test Architect</title>
   <meta name="description" content="Tek Zanith — QA Automation Engineer and Test Architect with 4+ years of experience in multi-agent test workflows, Playwright, Maestro CLI, and Supabase RLS.">
+  <link rel="canonical" href="https://tekzanith-editorial.vercel.app">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tek Zanith — QA Automation Engineer &amp; AI Test Architect">
+  <meta property="og:description" content="Swiss Archival Spec Sheet: Multi-agent test swarms, 52 Playwright flows, 18m Maestro mobile fleet, and Supabase RLS security.">
+  <meta property="og:url" content="https://tekzanith-editorial.vercel.app">
+  <meta property="og:image" content="https://tekzanith-editorial.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tek Zanith — QA Automation Engineer &amp; AI Test Architect">
+  <meta name="twitter:description" content="Multi-agent test workflows, Playwright &amp; Maestro automation, and source-level bug debugging.">
+  <meta name="twitter:image" content="https://tekzanith-editorial.vercel.app/og-image.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23FF3B00' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4F1EA' font-family='monospace' font-weight='700' font-size='26'%3ETZ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,25 +24,39 @@
     :root {
       --paper: #F4F1EA;
       --paper-alt: #EBE6DC;
-      --ink: #111111;
-      --ink-muted: #4A4843;
+      --input-bg: #FAF8F5;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
       --signal: #FF3B00;
-      --rule: #111111;
-      --rule-soft: rgba(17, 17, 17, 0.22);
+      --signal-ink: #FFFFFF;
+      --ok: #15803D;
+      --rule: #1C1917;
+      --rule-soft: rgba(28, 25, 23, 0.22);
+      --shadow-signal: rgba(255, 59, 0, 0.9);
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
     body {
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.55;
+      overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slashed zeros for all monospace / numeric readouts */
+    .dossier-id, .dossier-nav a, .sec-tag, .hero-sub, .metric-val, .metric-lbl,
+    .spec-meta, .tag, .role-dates, .role-org, .role-toggle, .skill-cat,
+    .brut-btn, .form-msg, .dossier-foot {
+      font-variant-numeric: slashed-zero tabular-nums;
+      font-feature-settings: "zero" 1;
     }
 
     a { color: inherit; }
@@ -82,10 +106,11 @@
     }
     .dossier-nav a {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       text-decoration: none;
+      white-space: nowrap;
       padding: 6px 10px;
       border: 1px solid transparent;
       transition: background-color 0.15s, border-color 0.15s;
@@ -96,7 +121,7 @@
     }
     .dossier-nav a.cta-pdf {
       background: var(--signal);
-      color: #FFFFFF;
+      color: var(--signal-ink);
       border: 1px solid var(--rule);
       box-shadow: 3px 3px 0 var(--ink);
     }
@@ -139,9 +164,9 @@
 
     .sec-tag {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--signal);
       margin-bottom: 12px;
@@ -149,6 +174,8 @@
       align-items: center;
       gap: 8px;
     }
+
+    .hero-row { min-height: 46svh; }
 
     h1.hero-display {
       font-family: var(--font-serif);
@@ -166,7 +193,7 @@
       letter-spacing: 0.06em;
       margin-bottom: 18px;
       padding: 6px 10px;
-      background: var(--paper-alt);
+      background: linear-gradient(90deg, rgba(255, 59, 0, 0.1) 0%, rgba(255, 59, 0, 0.04) 40%, rgba(255, 59, 0, 0.01) 75%, transparent 100%), var(--paper-alt);
       border: 1px solid var(--rule);
       display: inline-block;
     }
@@ -174,6 +201,19 @@
       font-size: 16.5px;
       color: var(--ink-muted);
       max-width: 62ch;
+      margin-bottom: 18px;
+    }
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--ink);
+      max-width: 44ch;
+      padding-left: 16px;
+      border-left: 3px solid var(--signal);
+      hanging-punctuation: first;
+      text-indent: -0.38em;
     }
 
     /* Metric Blocks */
@@ -259,10 +299,11 @@
     }
     .role-item:last-child { border-bottom: none; }
     .role-btn {
-      width: 100%;
+      width: calc(100% + 16px);
+      margin-inline: -8px;
       background: transparent;
       border: none;
-      padding: 20px 24px;
+      padding: 20px 32px;
       display: grid;
       grid-template-columns: 160px 1fr auto;
       align-items: center;
@@ -273,7 +314,7 @@
     }
     .role-btn:hover { background: var(--paper-alt); }
     @media (max-width: 700px) {
-      .role-btn { grid-template-columns: 1fr auto; }
+      .role-btn { grid-template-columns: 1fr auto; width: 100%; margin-inline: 0; padding: 18px 24px; }
       .role-dates { grid-column: 1 / -1; }
     }
     .role-dates {
@@ -306,8 +347,10 @@
     .role-panel {
       display: none;
       padding: 0 24px 22px 24px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
     }
-    .role-item.open .role-panel { display: block; }
+    .role-item.open .role-panel { display: block; opacity: 1; }
     .role-summary {
       font-size: 14.5px;
       color: var(--ink-muted);
@@ -338,7 +381,7 @@
       width: 100%;
       padding: 10px 12px;
       border: 2px solid var(--rule);
-      background: #FFFFFF;
+      background: var(--input-bg);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -354,7 +397,8 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      box-shadow: 4px 4px 0 var(--signal);
+      white-space: nowrap;
+      box-shadow: 4px 4px 0 var(--shadow-signal);
       transition: transform 0.15s, box-shadow 0.15s;
     }
     .brut-btn:hover {
@@ -414,7 +458,7 @@
 
   <main id="top" class="sheet">
     <!-- Hero Row -->
-    <section class="grid-row">
+    <section class="grid-row hero-row">
       <div class="col-8 cell cell-border-r">
         <div class="sec-tag">00 // TECHNICAL DOSSIER · PHNOM PENH, CAMBODIA</div>
         <h1 class="hero-display">Tek Zanith</h1>
@@ -422,6 +466,7 @@
         <p class="hero-lead">
           QA Automation Engineer and Test Architect with 4+ years of experience testing web, mobile, and backend systems. I focus on multi-agent test workflows, Playwright and Maestro automation, and source-level bug debugging for fintech, e-government, and B2B SaaS products—replacing slow manual checks with automated test runners, multi-device mobile testing, and Supabase Row Level Security (RLS) checks so teams ship without last-minute blockers.
         </p>
+        <blockquote class="pull-quote">“Replace slow manual checks with deterministic automation so teams ship without last-minute blockers.”</blockquote>
       </div>
       <div class="col-4 cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--paper-alt);">
         <div>
@@ -710,13 +755,13 @@
         });
         const data = await res.json();
         if (res.ok) {
-          status.textContent = '✓ ' + (data.message || 'Received.');
+          status.textContent = 'CONFIRMED: ' + (data.message || 'Received.');
           e.target.reset();
         } else {
-          status.textContent = '✗ ' + (data.error || 'Submission failed.');
+          status.textContent = 'ERROR: ' + (data.error || 'Submission failed.');
         }
       } catch {
-        status.textContent = '✗ Network error. Email Tekzanith@gmail.com directly.';
+        status.textContent = 'ERROR: Network failure. Email Tekzanith@gmail.com directly.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Dispatch Message →';
