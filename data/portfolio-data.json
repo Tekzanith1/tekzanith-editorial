@@ -7,7 +7,7 @@
     "phone": "+855 85930693",
     "languages": [
       { "language": "Khmer", "level": "Native", "percent": 100 },
-      { "language": "English", "level": "Advanced (IELTS 6.5)", "percent": 85 },
+      { "language": "English", "level": "Advanced (IELTS 7.0)", "percent": 90 },
       { "language": "French", "level": "Intermediate", "percent": 55 },
       { "language": "Japanese", "level": "Elementary", "percent": 25 }
     ],
@@ -27,7 +27,7 @@
       { "title": "AWS Build on Cambodia Hackathon", "award": "1st Runner-Up", "year": "2021" },
       { "title": "SmartStart & SmartSpark Innovation Programs", "award": "Participant", "year": "2021" },
       { "title": "Techno Innovation Cambodia Hackathon", "award": "Finalist", "year": "2021" },
-      { "title": "IELTS Academic Certification", "award": "Band 6.5", "year": "2018" }
+      { "title": "IELTS Academic English Certification", "award": "Band 7.0", "year": "2018" }
     ]
   },
   "stats": {
@@ -35,7 +35,7 @@
     "regressionReduction": "65%",
     "automatedPassRate": "100%",
     "mobileSmokeTime": "18m",
-    "ieltsScore": "6.5"
+    "ieltsScore": "7.0"
   },
   "skills": [
     {

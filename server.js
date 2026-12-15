@@ -1,9 +1,9 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
 const PORT = process.env.PORT || 3000;
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
 // API Route Handlers
 const apiRoutes = {
@@ -28,11 +28,11 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  const parsedUrl = url.parse(req.url, true);
+  const parsedUrl = new URL(req.url, 'http://localhost');
   const pathname = parsedUrl.pathname.replace(/\/$/, '') || '/';
 
   // Attach query to req for API handlers
-  req.query = parsedUrl.query;
+  req.query = Object.fromEntries(parsedUrl.searchParams.entries());
 
   // Enhance res with status and json helpers
   res.status = function(code) {
@@ -51,8 +51,18 @@ const server = http.createServer((req, res) => {
     if (handler) {
       if (req.method === 'POST') {
         let body = '';
-        req.on('data', chunk => { body += chunk; });
+        let tooLarge = false;
+        req.on('data', chunk => {
+          body += chunk;
+          if (body.length > MAX_BODY_BYTES) {
+            tooLarge = true;
+            req.destroy();
+          }
+        });
         req.on('end', () => {
+          if (tooLarge) {
+            return res.status(413).json({ error: 'Payload too large.' });
+          }
           try {
             req.body = body ? JSON.parse(body) : {};
           } catch (e) {
@@ -67,8 +77,17 @@ const server = http.createServer((req, res) => {
     return res.status(404).json({ error: `API route '${pathname}' not found.` });
   }
 
-  // Serve Static Files
-  let filePath = path.join(__dirname, pathname === '/' ? 'index.html' : pathname);
+  // Serve Static Files (block dotfiles and path traversal)
+  const relPath = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).replace(/^\/+/, '');
+  if (relPath.split('/').some(seg => seg.startsWith('.'))) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Forbidden');
+  }
+  const filePath = path.resolve(__dirname, relPath);
+  if (filePath !== __dirname && !filePath.startsWith(__dirname + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Forbidden');
+  }
   const ext = path.extname(filePath).toLowerCase();
   const contentType = mimeTypes[ext] || 'application/octet-stream';
 
